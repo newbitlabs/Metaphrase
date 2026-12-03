@@ -1,8 +1,8 @@
 # Metaphrase
 
-[![Build Action](https://github.com/HereticSoftware/Metaphrase/actions/workflows/build.yaml/badge.svg)](https://github.com/HereticSoftware/Metaphrase/actions/workflows/build.yaml)
-[![Publish Action](https://github.com/HereticSoftware/Metaphrase/actions/workflows/publish.yaml/badge.svg)](https://github.com/HereticSoftware/Metaphrase/actions/workflows/publish.yaml)
-[![License](https://img.shields.io/github/license/HereticSoftware/Metaphrase?style=flat)](https://github.com/HereticSoftware/Metaphrase/blob/main/LICENSE)
+[![Build Action](https://github.com/newbitlabs/Metaphrase/actions/workflows/build.yaml/badge.svg)](https://github.com/newbitlabs/Metaphrase/actions/workflows/build.yaml)
+[![Publish Action](https://github.com/newbitlabs/Metaphrase/actions/workflows/publish.yaml/badge.svg)](https://github.com/newbitlabs/Metaphrase/actions/workflows/publish.yaml)
+[![License](https://img.shields.io/github/license/newbitlabs/Metaphrase?style=flat)](https://github.com/newbitlabs/Metaphrase/blob/main/LICENSE)
 [![.NET 8](https://img.shields.io/badge/.NET%208-%23512bd4?style=flat)](https://dotnet.microsoft.com/)
 [![.NET 9](https://img.shields.io/badge/.NET%209-%23512bd4?style=flat)](https://dotnet.microsoft.com/)
 [![Downloads](https://img.shields.io/nuget/dt/Metaphrase?style=flat)](https://www.nuget.org/packages/Metaphrase/)
@@ -62,7 +62,7 @@ translate | "hello" | new { user = "panos" } // prints "Welcome panos"!
 
 # Contributing
 
-For general contribution information you can read the [Raven Tail Contributing document](https://github.com/HereticSoftware/.github/blob/main/CONTRIBUTING.md).
+For general contribution information you can read the [New Bit Labs Contributing document](https://github.com/newbitlabs/.github/blob/main/CONTRIBUTING.md).
 
 ## Local Development
 

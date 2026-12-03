@@ -12,7 +12,7 @@ on:
     - test/**
 jobs:
   pipeline:
-    uses: HereticSoftware/Metaphrase/.github/workflows/_.yaml@main
+    uses: ./.github/workflows/_.yaml
     permissions:
       id-token: write
     with:
