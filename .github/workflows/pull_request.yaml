@@ -1,0 +1,33 @@
+name: Pull Request
+permissions:
+  contents: read
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - src/**
+      - test/**
+      - Directory.Packages.props
+    types:
+      - opened
+      - synchronize
+      - ready_for_review
+      - review_requested
+jobs:
+  pull_request:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: newbitlabs/actions/setup-dotnet@e6ce7a49fe1c2ffbce6570ed62f7f91c77d2f23c # v1.0.1
+
+      - name: Cake File
+        uses: newbitlabs/actions/cake-file@e6ce7a49fe1c2ffbce6570ed62f7f91c77d2f23c # v1.0.1
+        with:
+          target: pull-request

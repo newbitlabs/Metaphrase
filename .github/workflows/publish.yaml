@@ -1,21 +1,37 @@
-name: publish
-env: { DOTNET_NOLOGO: true }
+name: Publish
 on:
   workflow_dispatch:
   push:
-    branches:
-    - main
     tags:
-    - v[0-9]+.[0-9]+.[0-9]+  # Only matches vX.X.X where X is a number
-    paths:
-    - src/**
-    - test/**
+      - v[0-9]+.[0-9]+.[0-9]+
+permissions:
+  id-token: write
+  contents: read
 jobs:
-  pipeline:
-    uses: ./.github/workflows/_.yaml
-    permissions:
-      id-token: write
-    with:
-      publish: true
-    secrets:
-      nuget-user: ${{ secrets.NUGET_USER }}
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Enforce Tag on Main
+        uses: newbitlabs/actions/enforce-tag-on-branch@e6ce7a49fe1c2ffbce6570ed62f7f91c77d2f23c # v1.0.1
+
+      - name: NuGet Login
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Setup .NET
+        uses: newbitlabs/actions/setup-dotnet@e6ce7a49fe1c2ffbce6570ed62f7f91c77d2f23c # v1.0.1
+
+      - name: Cake File
+        uses: newbitlabs/actions/cake-file@e6ce7a49fe1c2ffbce6570ed62f7f91c77d2f23c # v1.0.1
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+          NUGET_SOURCE: https://api.nuget.org/v3/index.json
+        with:
+          target: nuget-push

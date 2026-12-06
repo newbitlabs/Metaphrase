@@ -1,10 +1,10 @@
 # Metaphrase
 
-[![Build Action](https://github.com/newbitlabs/Metaphrase/actions/workflows/build.yaml/badge.svg)](https://github.com/newbitlabs/Metaphrase/actions/workflows/build.yaml)
 [![Publish Action](https://github.com/newbitlabs/Metaphrase/actions/workflows/publish.yaml/badge.svg)](https://github.com/newbitlabs/Metaphrase/actions/workflows/publish.yaml)
 [![License](https://img.shields.io/github/license/newbitlabs/Metaphrase?style=flat)](https://github.com/newbitlabs/Metaphrase/blob/main/LICENSE)
 [![.NET 8](https://img.shields.io/badge/.NET%208-%23512bd4?style=flat)](https://dotnet.microsoft.com/)
 [![.NET 9](https://img.shields.io/badge/.NET%209-%23512bd4?style=flat)](https://dotnet.microsoft.com/)
+[![.NET 10](https://img.shields.io/badge/.NET%2010-%23512bd4?style=flat)](https://dotnet.microsoft.com/)
 [![Downloads](https://img.shields.io/nuget/dt/Metaphrase?style=flat)](https://www.nuget.org/packages/Metaphrase/)
 
 A C# port of the [ngx-translate](https://github.com/ngx-translate/core). The port is not one to one and also aims to be more C# friendly where possible.
