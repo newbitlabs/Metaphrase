@@ -376,7 +376,7 @@ public sealed class TranslateService
         /// <param name="language">The language code for which to load translations.</param>
         public TranslationLoader(TranslateService service, string language)
         {
-            Load = Observable
+            var replay = Observable
                 .Defer(static () => Observable.Return(Unit.Default))
                 // load
                 .Select((service, language), static (_, s) => s.service.loader.GetTranslation(s.language))
@@ -388,8 +388,16 @@ public sealed class TranslateService
                 // cancel
                 .TakeUntil(cts.Token)
                 // ensure all receive the same observable
-                .Replay()
-                .RefCount();
+                .Replay();
+
+            // connect once on first subscribe; only Dispose (Reset) cancels.
+            // RefCount is avoided: its gate and ReplaySubject's lock are taken in opposite orders (deadlock),
+            // and dropping to zero subscribers would disconnect and reload.
+            Load = Observable.Defer(replay, static r =>
+            {
+                r.Connect();
+                return r;
+            });
         }
 
         /// <inheritdoc/>
