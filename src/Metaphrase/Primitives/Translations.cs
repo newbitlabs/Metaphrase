@@ -97,7 +97,7 @@ public sealed class Translations : IEnumerable<KeyValuePair<string, string>>
     /// <summary>
     /// Merges the specified dictionary of values into the current translations.
     /// </summary>
-    /// <param name="values">The dictionary of values to merge.</param>
+    /// <param name="translations">The translations to merge.</param>
     /// <remarks>Same keys will replace older values.</remarks>
     public Translations Merge(Translations translations)
     {

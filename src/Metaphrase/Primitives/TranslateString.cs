@@ -28,6 +28,7 @@ public readonly ref struct TranslateString
     /// <summary>
     /// Defines a custom operator for the TranslateString struct.
     /// </summary>
+    /// <param name="translateString">The translate string to apply the parameters to.</param>
     /// <param name="parameters">The parameters to be used for translation.</param>
     /// <returns>A new instance of <see cref="TranslateString"/> with the specified parameters.</returns>
     public static TranslateString operator |(TranslateString translateString, object? parameters)

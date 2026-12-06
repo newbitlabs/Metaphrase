@@ -7,7 +7,7 @@
   "msbuild-sdks": {
     "Cake.Sdk": "7.0.0",
     "Microsoft.Build.Traversal": "4.1.82",
-    "NewBitLabs.Sdk": "0.0.0-dev.2.10"
+    "NewBitLabs.Sdk": "1.0.0"
   },
   "test": {
     "runner": "Microsoft.Testing.Platform"

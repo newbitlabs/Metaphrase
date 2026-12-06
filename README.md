@@ -5,6 +5,7 @@
 [![.NET 8](https://img.shields.io/badge/.NET%208-%23512bd4?style=flat)](https://dotnet.microsoft.com/)
 [![.NET 9](https://img.shields.io/badge/.NET%209-%23512bd4?style=flat)](https://dotnet.microsoft.com/)
 [![.NET 10](https://img.shields.io/badge/.NET%2010-%23512bd4?style=flat)](https://dotnet.microsoft.com/)
+[![.NET 11](https://img.shields.io/badge/.NET%2011-%23512bd4?style=flat)](https://dotnet.microsoft.com/)
 [![Downloads](https://img.shields.io/nuget/dt/Metaphrase?style=flat)](https://www.nuget.org/packages/Metaphrase/)
 
 A C# port of the [ngx-translate](https://github.com/ngx-translate/core). The port is not one to one and also aims to be more C# friendly where possible.
@@ -48,7 +49,7 @@ services.AddScoped<TranslateService>(); // This will use the default parser
 
 `TranslateService` also supports a "pipe" syntax to get your translation values.
 
-For the tanslation `key: hello` and `value: Hello` you can do:
+For the translation `key: hello` and `value: Hello` you can do:
 ```csharp
 translate.Instant("hello") // prints "Hello"
 translate | "hello" // prints "Hello"
@@ -56,8 +57,8 @@ translate | "hello" // prints "Hello"
 
 For the translation `key: welcome`, `value: Welcome {user}!` and `param: user`.
 ```csharp
-translate.Instant("hello", new { user = "panos" }) // prints "Welcome panos"!
-translate | "hello" | new { user = "panos" } // prints "Welcome panos"!
+translate.Instant("welcome", new { user = "panos" }) // prints "Welcome panos!"
+translate | "welcome" | new { user = "panos" } // prints "Welcome panos!"
 ```
 
 # Contributing
@@ -67,6 +68,17 @@ For general contribution information you can read the [New Bit Labs Contributing
 ## Local Development
 
 To develop you need:
-1. dotnet 9.0 SDK
-2. Visual Studio or VS Code with the C# extension.
-3. Configured your IDE for the [TUnit](https://thomhurst.github.io/TUnit/) library.
+1. .NET 11 SDK (version in `global.json`).
+2. .NET 8, 9 and 10 runtimes, to run the tests on every target framework.
+3. Visual Studio or VS Code with the C# extension.
+4. Configured your IDE for the [TUnit](https://tunit.dev/) library.
+
+Build, test and pack with the Cake file `cake.cs`:
+```console
+dotnet cake.cs --target=build
+dotnet cake.cs --target=test
+dotnet cake.cs --target=pack
+dotnet cake.cs --target=pull-request
+```
+- `pack` writes the packages to `packages/`.
+- `pull-request` builds and tests, as the Pull Request workflow does.

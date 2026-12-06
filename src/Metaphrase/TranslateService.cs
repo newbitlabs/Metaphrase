@@ -116,7 +116,7 @@ public sealed class TranslateService
     /// <param name="language">The language to load.</param>
     /// <remarks>
     /// If there is already a loading request or the language has already been loaded it will be returned.
-    /// You can call <see cref="Reset(string)"/> to cancel it and load again or <see cref="Reload(string, bool)"/> that does exactly that.
+    /// You can call <see cref="Reset(string)"/> to cancel it and load again or <see cref="Reload(string)"/> that does exactly that.
     /// </remarks>
     /// <returns>An observable sequence of translations for the specified language.</returns>
     public Observable<Translations> Load(string language)
@@ -369,10 +369,6 @@ public sealed class TranslateService
         /// Initializes a new instance of the <see cref="TranslationLoader"/> struct.
         /// </summary>
         /// <param name="service">The translation service that provides access to language resources and parsing functionality.</param>
-        /// <param name="language">The language code for which to load translations.</param>
-        /// <summary>
-        /// Initializes a new instance of the <see cref="TranslationLoader"/> struct.
-        /// </summary>
         /// <param name="language">The language code for which to load translations.</param>
         public TranslationLoader(TranslateService service, string language)
         {

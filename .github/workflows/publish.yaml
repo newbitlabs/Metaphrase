@@ -33,5 +33,6 @@ jobs:
         env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
           NUGET_SOURCE: https://api.nuget.org/v3/index.json
+          MinVerDefaultPreReleaseIdentifiers: dev.${{ github.run_number }}
         with:
           target: nuget-push
