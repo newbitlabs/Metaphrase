@@ -1,16 +1,17 @@
 #!
 #:sdk Cake.Sdk
-#:package NewBitLabs.Cake
 #:property TargetFramework=net11.0
+#:package NewBitLabs.Cake
 
 var rootProject = "cake.proj";
 var srcProject = "src/dirs.proj";
 var testProject = "test/dirs.proj";
 var buildSettings = new DotNetMSBuildSettings().SetConfiguration("Release");
 
-Information("Version: v{0}", GetInformationalVersion());
-
 var target = Argument<string>("target");
+ApplyPreReleaseArgument(buildSettings);
+
+Information("Version: v{0}", GetInformationalVersion());
 
 var renovate = AddRenovateTask();
 var minVer = AddMinVerTask();

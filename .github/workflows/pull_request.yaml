@@ -5,10 +5,6 @@ on:
   pull_request:
     branches:
       - main
-    paths:
-      - src/**
-      - test/**
-      - Directory.Packages.props
     types:
       - opened
       - synchronize
@@ -16,8 +12,9 @@ on:
       - review_requested
 jobs:
   pull_request:
-    runs-on: ubuntu-latest
+    name: Pull Request
     if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
