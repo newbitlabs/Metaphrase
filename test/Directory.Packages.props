@@ -3,6 +3,6 @@
 
   <ItemGroup>
     <PackageVersion Include="Bogus" Version="35.6.5" />
-    <PackageVersion Include="TUnit" Version="1.90.4" />
+    <PackageVersion Include="TUnit" Version="1.94.1" />
   </ItemGroup>
 </Project>
